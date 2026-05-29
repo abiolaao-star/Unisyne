@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UniSyne Analytics — Data & Research Services, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:     #0b0f1a;
+    --ink2:    #1e2436;
+    --steel:   #2d3554;
+    --accent:  #00c8ff;
+    --accent2: #0af5b0;
+    --muted:   #7e8aaa;
+    --white:   #ffffff;
+    --whatsapp:#25D366;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1rem, 5vw, 3rem);
+    height: 66px;
+    background: rgba(11, 15, 26, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.2rem;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn-nav:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem clamp(1rem, 6vw, 4rem) 5rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-glow-a {
+    position: absolute;
+    top: -10%; right: -8%;
+    width: 55vw; height: 55vw;
+    max-width: 700px; max-height: 700px;
+    background: radial-gradient(circle, rgba(0,200,255,0.13) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-glow-b {
+    position: absolute;
+    bottom: -12%; left: -10%;
+    width: 50vw; height: 50vw;
+    max-width: 650px; max-height: 650px;
+    background: radial-gradient(circle, rgba(10,245,176,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 54px 54px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(0,200,255,0.35);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.6rem;
+    background: rgba(0,200,255,0.06);
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0s;
+    position: relative;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulseDot 2s infinite;
+  }
+
+  .hero-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+    max-width: 780px;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.1s;
+    position: relative;
+  }
+  .hero-heading span { color: var(--accent); }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    font-weight: 400;
+    max-width: 600px;
+    margin-bottom: 2.4rem;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.2s;
+    position: relative;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.3s;
+    position: relative;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.8rem;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.8rem;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-2px);
+  }
+
+  #stats {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 2.2rem clamp(1rem, 5vw, 4rem);
+    background: var(--ink);
+  }
+  .stats-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 3.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem); }
+
+  .sec-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .sec-label.mint  { color: var(--accent2); }
+  .sec-label.cyan  { color: var(--accent); }
+  .sec-label.center { text-align: center; }
+
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .sec-title.center { text-align: center; }
+
+  .sec-desc {
+    color: var(--muted);
+    font-size: 0.97rem;
+    margin-bottom: 2.8rem;
+    max-width: 580px;
+  }
+  .sec-desc.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  .inner { max-width: 1200px; margin: 0 auto; }
+
+  #services { background: var(--ink2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .service-card {
+    background: rgba(11,15,26,0.65);
+    border: 1.5px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 1.6rem 1.5rem 1.5rem;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s, background 0.22s;
+    user-select: none;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,200,255,0.45);
+    box-shadow: 0 8px 30px rgba(0,200,255,0.12);
+  }
+  .service-card.selected {
+    border-color: var(--accent);
+    background: rgba(0,200,255,0.06);
+    box-shadow: 0 0 20px rgba(0,200,255,0.15);
+  }
+
+  .card-check {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--ink);
+    font-weight: 800;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .service-card.selected .card-check { opacity: 1; }
+
+  .card-icon {
+    font-size: 1.9rem;
+    margin-bottom: 0.85rem;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+  .card-desc {
+    font-size: 0.845rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  #how { background: var(--ink); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.8rem;
+  }
+  .step-card {
+    background: rgba(30,36,54,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 2rem 1.6rem 1.8rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .step-card:hover {
+    border-color: rgba(0,200,255,0.2);
+    transform: translateY(-3px);
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.6rem;
+    color: rgba(0,200,255,0.15);
+    line-height: 1;
+    margin-bottom: 0.9rem;
+    letter-spacing: -0.03em;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.55rem;
+    color: var(--white);
+  }
+  .step-desc { font-size: 0.855rem; color: var(--muted); line-height: 1.55; }
+
+  #request { background: var(--ink2); }
+
+  .form-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(11,15,26,0.7);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+  }
+
+  .tags-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  #selectedTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    min-height: 32px;
+    margin-bottom: 1.8rem;
+    padding: 0.6rem 0.75rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+  }
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.75rem;
+    background: rgba(0,200,255,0.12);
+    border: 1px solid rgba(0,200,255,0.3);
+    border-radius: 50px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .no-selection {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.09);
+    border-radius: 9px;
+    padding: 0.7rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,200,255,0.12);
+  }
+  .form-group select option { background: var(--ink2); }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.4rem;
+  }
+  .btn-submit:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .form-success {
+    display: none;
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    background: rgba(10,245,176,0.08);
+    border: 1px solid rgba(10,245,176,0.3);
+    border-radius: 10px;
+    color: var(--accent2);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  #contact { background: var(--ink); text-align: center; }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--whatsapp);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 2.2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.22s, box-shadow 0.22s;
+    box-shadow: 0 4px 18px rgba(37,211,102,0.25);
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(37,211,102,0.42);
+  }
+  .btn-whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2.5rem;
+    justify-content: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .contact-details a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .contact-details a:hover { opacity: 0.8; }
+
+  footer {
+    background: var(--ink2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.6rem clamp(1rem, 5vw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-tag {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  @media (max-width: 600px) {
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-copy, .footer-tag { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo"><img src="data:image/jpeg;base64," alt="UniSyne Analytics" style="height:38px;width:auto;display:block;"/></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#request">Request</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#request" class="btn-nav">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow-a"></div>
+  <div class="hero-glow-b"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Advanced Data &amp; Research Services
+  </div>
+  <h1 class="hero-heading">Turn Data Into<br><span>Decisive Insight</span></h1>
+  <p class="hero-sub">UniSyne Analytics delivers cutting-edge data analytics, research design, business intelligence, and project assistance — helping individuals and organisations make smarter, evidence-backed decisions.</p>
+  <div class="hero-btns">
+    <a href="#request" class="btn-primary">Make a Request</a>
+    <a href="#services" class="btn-outline">Explore Services</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48hr</div>
+      <div class="stat-label">Avg. Response Time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Fields of Expertise</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="inner">
+    <div class="sec-label mint">What We Offer</div>
+    <h2 class="sec-title">Our Services</h2>
+    <p class="sec-desc">Click any service you're interested in — your selections will carry over to the request form automatically.</p>
+    <div class="services-grid" id="servicesGrid">
+
+      <div class="service-card" data-service="Data Analysis &amp; Interpretation">
+        <div class="card-check">✓</div>
+        <span class="card-icon">📊</span>
+        <div class="card-title">Data Analysis &amp; Interpretation</div>
+        <p class="card-desc">Quantitative and qualitative analysis of your datasets with clear, actionable interpretation and reporting.</p>
+      </div>
+
+      <div class="service-card" data-service="Research Design &amp; Methodology">
+        <div class="card-check">✓</div>
+        <span class="card-icon">🔬</span>
+        <div class="card-title">Research Design &amp; Methodology</div>
+        <p class="card-desc">Structured research frameworks, sampling strategies, instrument design, and methodology development.</p>
+      </div>
+
+      <div class="service-card" data-service="Business Intelligence">
+        <div class="card-check">✓</div>
+        <span class="card-icon">💼</span>
+        <div class="card-title">Business Intelligence</div>
+        <p class="card-desc">Dashboards, KPI tracking, market insights, and competitive intelligence to drive business decisions.</p>
+      </div>
+
+      <div class="service-card" data-service="Statistical Modelling">
+        <div class="card-check">✓</div>
+        <span class="card-icon">📈</span>
+        <div class="card-title">Statistical Modelling</div>
+        <p class="card-desc">Regression, ANOVA, factor analysis, SPSS/R/Python-based statistical modelling for academic or corporate use.</p>
+      </div>
+
+      <div class="service-card" data-service="Project &amp; Thesis Assistance">
+        <div class="card-check">✓</div>
+        <span class="card-icon">📝</span>
+        <div class="card-title">Project &amp; Thesis Assistance</div>
+        <p class="card-desc">End-to-end support for undergraduate and postgraduate research projects from proposals to final defence.</p>
+      </div>
+
+      <div class="service-card" data-service="Survey Design &amp; Administration">
+        <div class="card-check">✓</div>
+        <span class="card-icon">📋</span>
+        <div class="card-title">Survey Design &amp; Administration</div>
+        <p class="card-desc">Professional questionnaire design, data collection strategy, and online/offline survey administration.</p>
+      </div>
+
+      <div class="service-card" data-service="Data Visualisation">
+        <div class="card-check">✓</div>
+        <span class="card-icon">🗺️</span>
+        <div class="card-title">Data Visualisation</div>
+        <p class="card-desc">Transform raw numbers into compelling charts, infographics, and interactive visual reports.</p>
+      </div>
+
+      <div class="service-card" data-service="Literature Review &amp; Secondary Research">
+        <div class="card-check">✓</div>
+        <span class="card-icon">📚</span>
+        <div class="card-title">Literature Review &amp; Secondary Research</div>
+        <p class="card-desc">Comprehensive desk research, systematic literature reviews, and evidence synthesis across disciplines.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="inner">
+    <div class="sec-label cyan">The Process</div>
+    <h2 class="sec-title">How It Works</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Pick Your Service</div>
+        <p class="step-desc">Browse our offerings and select the analytics or research support you need.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Submit a Request</div>
+        <p class="step-desc">Fill in the request form with your project details, deadline, and any context we need.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">We Consult You</div>
+        <p class="step-desc">Our team reviews your request and reaches out via WhatsApp, email, or call to clarify scope and agree terms.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivery &amp; Support</div>
+        <p class="step-desc">We deliver quality-assured outputs on time with post-delivery support and revisions as needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST FORM -->
+<section id="request">
+  <div class="inner">
+    <div class="sec-label cyan" style="text-align:center">Get Started</div>
+    <h2 class="sec-title" style="text-align:center">Make a Request</h2>
+    <div class="form-wrap">
+
+      <div class="tags-label">Selected Services</div>
+      <div id="selectedTags">
+        <span class="no-selection">No services selected yet — choose from the section above</span>
+      </div>
+
+      <form id="requestForm" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name *</label>
+            <input type="text" id="fname" name="fname" placeholder="e.g. Adewale Johnson" required/>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000"/>
+          </div>
+          <div class="form-group">
+            <label for="org">Organisation / Institution</label>
+            <input type="text" id="org" name="org" placeholder="University, Company, etc."/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Project Level</label>
+          <select id="level" name="level">
+            <option value="">— Select level —</option>
+            <option>Undergraduate BSc/HND</option>
+            <option>Postgraduate MSc/MBA</option>
+            <option>PhD/Doctoral</option>
+            <option>Corporate/Business</option>
+            <option>Government/NGO</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline" name="deadline"/>
+        </div>
+
+        <div class="form-group">
+          <label for="desc">Project Description *</label>
+          <textarea id="desc" name="desc" placeholder="Briefly describe your project, what you need, any tools or software requirements, and any other relevant details…"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Request →</button>
+        <div class="form-success" id="formSuccess">
+          ✅ Request received! We'll contact you within 24–48 hours. You can also reach us directly on WhatsApp below.
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-inner">
+      <div class="sec-label cyan center">Get in Touch</div>
+      <h2 class="sec-title center">Prefer to Chat Directly?</h2>
+      <p class="sec-desc center">Reach our team instantly on WhatsApp — ask questions, share files, or discuss your project in real time.</p>
+
+      <a href="https://wa.me/2347041248732?text=Hello%20UniSyne%20Analytics%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-whatsapp">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#ffffff" d="M16.002 2.667C8.638 2.667 2.667 8.637 2.667 16c0 2.354.627 4.558 1.72 6.462L2.667 29.333l7.065-1.695A13.278 13.278 0 0 0 16.002 29.333c7.364 0 13.331-5.97 13.331-13.333S23.366 2.667 16.002 2.667Zm0 24.213a10.852 10.852 0 0 1-5.534-1.515l-.397-.235-4.193 1.005.944-4.087-.258-.418a10.838 10.838 0 0 1-1.697-5.63c0-5.994 4.88-10.88 10.87-10.88s10.87 4.886 10.87 10.88-4.88 10.88-10.87 10.88Zm5.962-8.15c-.327-.163-1.933-.953-2.233-1.063-.3-.11-.52-.163-.738.163-.219.327-.847 1.063-.038 1.281.272.109.736.218 1.366.518.63.3 1.092.518 1.529.382.437-.136.709-.546.981-1.09.273-.545.273-1.009.191-1.09-.081-.082-.3-.164-.628-.328Zm-5.877 5.357h-.027a8.757 8.757 0 0 1-4.455-1.222l-.32-.19-3.316.793.744-3.225-.21-.33a8.72 8.72 0 0 1-1.34-4.66c.002-4.818 3.927-8.737 8.751-8.737 2.338 0 4.534.912 6.185 2.564a8.694 8.694 0 0 1 2.558 6.188c-.003 4.82-3.927 8.738-8.75 8.738Zm4.844-6.534c-.245-.122-1.445-.713-1.669-.793-.224-.082-.388-.122-.551.122-.163.245-.633.793-.776.957-.143.163-.285.184-.53.061-1.445-.722-2.392-1.287-3.341-2.921-.252-.435.252-.404.72-1.345.08-.163.04-.306-.02-.428-.062-.122-.552-1.33-.756-1.82-.2-.48-.4-.414-.552-.422-.143-.007-.306-.009-.469-.009-.163 0-.428.061-.653.306-.224.244-.856.836-.856 2.04s.877 2.366 1 2.53c.122.163 1.723 2.629 4.175 3.687.583.252 1.038.402 1.393.515.585.186 1.118.16 1.539.097.47-.07 1.445-.59 1.649-1.16.204-.57.204-1.059.143-1.16-.061-.1-.225-.163-.469-.285Z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+
+      <div class="contact-details">
+        <span>📧 <a href="mailto:info@unisyneanalytics.com">info@unisyneanalytics.com</a></span>
+        <span>📍 Lagos, Nigeria</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#hero" class="footer-logo"><img src="data:image/jpeg;base64," alt="UniSyne Analytics" style="height:32px;width:auto;display:block;filter:brightness(1.1);"/></a>
+  <div class="footer-tag">Advanced Analytics · Research · Business Intelligence</div>
+  <div class="footer-copy">© 2025 UniSyne Analytics. All rights reserved.</div>
+</footer>
+
+<script>
+  const selectedServices = new Set();
+
+  function renderTags() {
+    const container = document.getElementById('selectedTags');
+    container.innerHTML = '';
+    if (selectedServices.size === 0) {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'no-selection';
+      placeholder.textContent = 'No services selected yet — choose from the section above';
+      container.appendChild(placeholder);
+    } else {
+      selectedServices.forEach(name => {
+        const pill = document.createElement('span');
+        pill.className = 'tag-pill';
+        const txt = document.createElement('textarea');
+        txt.innerHTML = name;
+        pill.textContent = txt.value;
+        container.appendChild(pill);
+      });
+    }
+  }
+
+  document.getElementById('servicesGrid').addEventListener('click', function(e) {
+    const card = e.target.closest('.service-card');
+    if (!card) return;
+    const name = card.dataset.service;
+    if (selectedServices.has(name)) {
+      selectedServices.delete(name);
+      card.classList.remove('selected');
+    } else {
+      selectedServices.add(name);
+      card.classList.add('selected');
+    }
+    renderTags();
+  });
+
+  renderTags();
+
+  document.getElementById('requestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name   = document.getElementById('fname').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const desc   = document.getElementById('desc').value.trim();
+
+    if (!name || !email || !desc) {
+      alert('Please fill in the required fields: Full Name, Email Address, and Project Description.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    const formData = {
+      name,
+      email,
+      phone:       document.getElementById('phone').value.trim(),
+      org:         document.getElementById('org').value.trim(),
+      level:       document.getElementById('level').value,
+      deadline:    document.getElementById('deadline').value,
+      description: desc,
+      services:    Array.from(selectedServices)
+    };
+
+    console.log('UniSyne Analytics — New Request Submission:', formData);
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Request Sent ✓';
+    btn.disabled = true;
+
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+
+    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
